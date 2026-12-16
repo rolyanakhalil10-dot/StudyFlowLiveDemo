@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#235e4c;--g2:#e0efe8;--g3:#a9cdbb;--ink:#161616;--mut:#555;--line:#cfd4d1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#e8ece9;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--ink)}
+button,input{font-family:inherit;color:inherit}
+.phone{width:390px;height:min(844px,100dvh);background:#fff;border-radius:36px;box-shadow:0 20px 60px #0003;display:flex;flex-direction:column;overflow:hidden}
+.status{display:grid;grid-template-columns:1fr auto 1fr;padding:14px 26px 4px;font-size:12px}
+main{flex:1;min-height:0}
+.screen{height:100%;display:flex;flex-direction:column;padding:6px 22px 14px;overflow-y:auto}
+.screen[hidden]{display:none}
+.eb{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--g);text-transform:uppercase}
+h1{font-size:28px;letter-spacing:-.02em;margin:4px 0 2px;line-height:1.15}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+h2{font-size:14px;margin:16px 0 8px}
+.card{background:var(--g2);border-radius:16px;padding:16px;margin-bottom:6px;font-size:12.5px}
+.card b{display:block;font-size:13px;margin-bottom:6px}
+.card p{margin:3px 0}
+.big{font-size:22px;font-weight:700;color:var(--g);margin:2px 0 4px}
+.steps p{display:flex;gap:14px;margin:9px 0}
+.row{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.row b{display:block;font-size:13px}
+.row small{display:block;color:var(--mut);font-size:11px}
+.row .chev{font-size:20px;line-height:1}
+.row.s1,.row.s2,.row.s3{border:0;padding:16px 14px}
+.s1{background:#edf6f1}.s2{background:#eeeefa}.s3{background:#fcf0e2}
+.btn{height:42px;border-radius:9px;border:1.5px solid var(--g);background:var(--g);color:#fff;font-weight:600;font-size:13px;width:100%;cursor:pointer}
+.btn.out{background:#fff;color:var(--ink);border-color:var(--ink)}
+.actions{margin-top:auto;padding-top:14px;display:grid;gap:8px}
+.foot{font-size:11px;color:var(--mut);margin:2px 0 0}
+label{display:block;font-size:11px;font-weight:600;margin:12px 0 5px}
+input{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:13px}
+.chips{display:flex;gap:8px}
+.chip{padding:8px 16px;border-radius:99px;border:1px solid var(--ink);background:#fff;font-weight:600;font-size:12px;cursor:pointer}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.bar{height:5px;border-radius:9px;background:#fff;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.pill{background:var(--g);color:#fff;text-align:center;border-radius:9px;padding:8px;font-weight:600;font-size:12px;margin-bottom:12px}
+.timer{text-align:center;padding:20px 16px 24px}
+.timer .state{font-size:12px;font-weight:600;text-align:left;letter-spacing:.03em}
+.timer .t{font-size:64px;font-weight:800;color:var(--g);letter-spacing:-.03em;margin:14px 0 8px;line-height:1}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:10px;vertical-align:middle}
+.chart{display:flex;align-items:flex-end;justify-content:space-between;height:140px;margin:8px 0 6px;border-bottom:1px solid var(--line)}
+.chart div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;width:32px;font-size:10px;font-weight:600}
+.chart i{width:100%;background:var(--g3);border-radius:2px}
+.chart .now i{background:var(--g)}
+.days{display:flex;justify-content:space-between;font-size:10px;font-weight:700;margin-bottom:6px}
+.days span{width:32px;text-align:center}
+nav{display:flex;justify-content:space-around;padding:6px 14px 14px;font-size:11px}
+nav[hidden]{display:none}
+nav button{background:none;border:0;padding:4px 14px;border-radius:9px;cursor:pointer}
+nav button.on{background:var(--g2);font-weight:600}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media(max-width:480px){body{display:block}.phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="status"><span>9:41</span><span>Study Flow</span><span></span></div>
+<main>
+
+<!-- 01 Welcome -->
+<section class="screen" id="welcome" hidden>
+  <div class="eb">Study Flow / 01</div>
+  <h1>Make room to learn.</h1>
+  <p class="sub">Plan your time. Find your focus. See your progress.</p>
+  <div class="card steps"><b>A simpler study routine</b>
+    <p><span>01</span>Choose what to study</p><p><span>02</span>Set one clear goal</p><p><span>03</span>Focus, finish, repeat</p></div>
+  <h2>Your next small step starts here.</h2>
+  <div class="row" data-go="home"><span><b>Plan with purpose</b><small>Keep subjects and tasks in one place.</small></span></div>
+  <div class="row" data-go="home"><span><b>Build a steady habit</b><small>Short sessions. Meaningful progress.</small></span></div>
+  <div class="actions">
+    <button class="btn" data-go="home">Get started</button>
+    <button class="btn out" data-go="home">I already have an account</button>
+    <p class="foot">A focused space for your everyday learning.</p>
+  </div>
+</section>
+
+<!-- 02 Home -->
+<section class="screen" id="home" data-tab="home">
+  <div class="eb">Study Flow / 02</div>
+  <h1>Hi, Alex.</h1>
+  <p class="sub">Tuesday, 17 November · Let's make progress.</p>
+  <div class="card"><b>Today's goal</b><div class="big" id="hs">50 / 90 min studied</div>
+    <p id="hsub">2 sessions finished · 1 planned</p><div class="bar"><i id="hbar" style="width:55%"></i></div></div>
+  <h2>Up next</h2>
+  <div class="row" style="margin-bottom:10px"><span><b>Biology · Cell division</b><small>Today, 4:00 PM · 25 min</small></span></div>
+  <button class="btn" data-go="plan">Start Biology session</button>
+  <h2>Today's checklist</h2>
+  <button class="row chk"><span><b>Review mitosis</b><small>Biology · 25 min · <em class="st">To do</em></small></span><span class="chev">›</span></button>
+  <button class="row chk"><span><b>Practice equations</b><small>Mathematics · 25 min · <em class="st">Done</em></small></span><span class="chev">›</span></button>
+  <button class="row chk"><span><b>Read chapter 3</b><small>History · 25 min · <em class="st">Done</em></small></span><span class="chev">›</span></button>
+  <div class="actions"><button class="btn out" data-go="plan">Plan a study session</button></div>
+</section>
+
+<!-- 03 Subjects -->
+<section class="screen" id="subjects" data-tab="subjects" hidden>
+  <div class="eb">Study Flow / 03</div>
+  <h1>Your subjects</h1>
+  <p class="sub">Everything you're learning, in one place.</p>
+  <label for="q" style="margin-top:0">Find a subject</label>
+  <input id="q" type="search" placeholder="Search subjects...">
+  <h2 id="cnt">3 active subjects</h2>
+  <button class="row s1 subj" data-go="biology"><span><b>Biology</b><small>4 topics left · Exam 24 Nov</small></span><span class="chev">›</span></button>
+  <button class="row s2 subj"><span><b>Mathematics</b><small>6 topics left · Exam 28 Nov</small></span><span class="chev">›</span></button>
+  <button class="row s3 subj"><span><b>History</b><small>3 topics left · Essay due 30 Nov</small></span><span class="chev">›</span></button>
+  <div class="card" style="margin-top:8px"><b>What needs your attention?</b><p>Biology is up first. Your exam is in 7 days.</p><p>Next topic: Cell division</p></div>
+  <div class="actions"><button class="btn">Add a subject</button></div>
+</section>
+
+<!-- 04 Biology -->
+<section class="screen" id="biology" data-tab="subjects" hidden>
+  <div class="eb">Study Flow / 04</div>
+  <h1>Biology</h1>
+  <p class="sub">Exam 24 Nov · 7 days to prepare</p>
+  <div class="card"><b>Your learning plan</b><p>6 of 10 topics completed</p><p>60% complete · 4 topics to go</p><div class="bar"><i style="width:60%"></i></div></div>
+  <h2>Topics to study</h2>
+  <button class="row" data-go="plan" style="background:#edf6f1"><span><b>Cell division</b><small>Next up · Mitosis and meiosis</small></span><span class="chev">›</span></button>
+  <button class="row" data-go="plan"><span><b>Genetics</b><small>To do · Inheritance patterns</small></span><span class="chev">›</span></button>
+  <button class="row" data-go="plan"><span><b>Evolution</b><small>To do · Natural selection</small></span><span class="chev">›</span></button>
+  <button class="row" data-go="plan"><span><b>Ecology</b><small>To do · Ecosystems</small></span><span class="chev">›</span></button>
+  <h2>Recent activity</h2>
+  <div class="row"><span><b>Cell structure</b><small>Completed yesterday · 25 min</small></span></div>
+  <div class="actions"><button class="btn" data-go="plan">Plan Biology session</button></div>
+</section>
+
+<!-- 05 Plan -->
+<section class="screen" id="plan" data-tab="plan" hidden>
+  <div class="eb">Study Flow / 05</div>
+  <h1>Plan a session</h1>
+  <p class="sub">One subject. One goal. One focused block.</p>
+  <label for="pSubj" style="margin-top:0">Subject</label><input id="pSubj" value="Biology">
+  <label for="pGoal">Session goal</label><input id="pGoal" value="Review mitosis">
+  <label>Focus duration</label>
+  <div class="chips" id="durs"><button class="chip on" data-m="25">25 min</button><button class="chip" data-m="45">45 min</button><button class="chip" data-m="60">60 min</button></div>
+  <label for="pWhen">When</label><input id="pWhen" value="Today, 4:00 PM">
+  <div class="card" style="margin-top:14px"><b>Your session</b><p id="pS1">25 min focus + 5 min break</p><p id="pS2">You'll review Cell division in Biology.</p></div>
+  <div class="actions">
+    <button class="btn" id="start">Save session &amp; start</button>
+    <button class="btn out" data-go="biology">Back to Biology</button>
+  </div>
+</section>
+
+<!-- 06 Focus -->
+<section class="screen" id="focus" hidden>
+  <div class="eb">Study Flow / 06</div>
+  <h1>Time to focus</h1>
+  <p class="sub" id="fMeta">Biology · Cell division</p>
+  <div class="pill">Session 1 of 1</div>
+  <div class="card timer"><div class="state"><span class="dot"></span><span id="fState">FOCUS IN PROGRESS</span></div>
+    <div class="t" id="ft">25:00</div><div id="fr">remaining of 25:00</div></div>
+  <h2>Your goal</h2>
+  <div class="row"><span><b id="fGoal">Review mitosis</b><small>Understand the stages of cell division.</small></span></div>
+  <p class="sub" style="margin-top:6px">Take it one step at a time. Your 5-minute break is coming up next.</p>
+  <div class="actions">
+    <button class="btn" id="fPause">Pause session</button>
+    <button class="btn out" id="fEnd">End session</button>
+    <p class="foot">Your focused time is saved if you finish early.</p>
+  </div>
+</section>
+
+<!-- 07 Complete -->
+<section class="screen" id="done" hidden>
+  <div class="eb">Study Flow / 07</div>
+  <h1>Session complete!</h1>
+  <p class="sub">One focused step closer to your exam.</p>
+  <div class="card"><div class="big" id="cM">25 minutes well spent</div><p id="cS">Biology · Cell division</p><p id="cG">Goal: Review mitosis</p></div>
+  <h2 style="margin-top:12px">How did it go?</h2>
+  <div class="chips" id="rate"><button class="chip on">Good</button><button class="chip">Okay</button><button class="chip">Hard</button></div>
+  <label for="note">A quick note</label><input id="note" value="I can explain the stages of mitosis.">
+  <div class="card" style="margin-top:12px"><b>Today's progress</b><p id="cP">75 / 90 min studied</p><p id="cN">3 sessions completed · 15 min to your goal</p></div>
+  <p class="sub">Ready for a reset? Take a 5-minute break before your next session.</p>
+  <div class="actions">
+    <button class="btn" id="brk">Start 5-minute break</button>
+    <button class="btn out" data-go="progress">View progress</button>
+  </div>
+</section>
+
+<!-- 08 Progress -->
+<section class="screen" id="progress" data-tab="progress" hidden>
+  <div class="eb">Study Flow / 08</div>
+  <h1>Your progress</h1>
+  <p class="sub">Small steps add up. Keep showing up.</p>
+  <div class="pill">Last 7 days</div>
+  <div class="card"><div class="big" id="pMin">200 min focused</div><p id="pSess">8 sessions completed</p><p>4-day study streak</p></div>
+  <h2>Study time · last 7 days</h2>
+  <div class="chart" id="chart"></div>
+  <div class="days"><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span></div>
+  <h2>By subject</h2>
+  <div class="row"><span><b>Biology · 75 min</b><small>3 sessions · Focus time saved</small></span></div>
+  <div class="row"><span><b>Mathematics · 75 min</b><small>3 sessions · Focus time saved</small></span></div>
+  <div class="row"><span><b>History · 50 min</b><small>2 sessions · Focus time saved</small></span></div>
+</section>
+
+<!-- Break -->
+<section class="screen" id="break" hidden>
+  <div class="eb">Study Flow / Break</div>
+  <h1>Take a breather</h1>
+  <p class="sub">A little rest goes a long way.</p>
+  <div class="pill">Your reset time</div>
+  <div class="card timer"><div class="state"><span class="dot"></span><span id="bState">BREAK IN PROGRESS</span></div>
+    <div class="t" id="bt">05:00</div><div id="br">remaining of 05:00</div></div>
+  <h2>A moment for yourself</h2>
+  <div class="row"><span><b>Rest your eyes</b><small>Stretch, breathe, and step away from your screen.</small></span></div>
+  <p class="sub">No need to rush. Your study progress is saved.</p>
+  <div class="actions">
+    <button class="btn" id="bPause">Pause session</button>
+    <button class="btn out" id="bHome">Back to home</button>
+    <p class="foot">Come back when you feel ready.</p>
+  </div>
+</section>
+
+</main>
+<nav id="nav" aria-label="Main">
+  <button data-go="home" data-t="home">Home</button><button data-go="subjects" data-t="subjects">Subjects</button>
+  <button data-go="plan" data-t="plan">Plan</button><button data-go="progress" data-t="progress">Progress</button>
+</nav>
+</div>
+
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const S={studied:50,sess:2,dur:25,left:0,total:0,paused:false,k:'',tm:null,min:200,ps:8};
+
+const hooks={
+  home(){$('#hs').textContent=S.studied+' / 90 min studied';
+    $('#hsub').textContent=S.sess+' sessions finished · 1 planned';
+    $('#hbar').style.width=Math.min(100,S.studied/90*100)+'%'},
+  plan(){$('#pS1').textContent=S.dur+' min focus + 5 min break';
+    $('#pS2').textContent="You'll review Cell division in "+($('#pSubj').value||'your subject')+'.'},
+  progress(){$('#pMin').textContent=S.min+' min focused';
+    $('#pSess').textContent=S.ps+' sessions completed';
+    const d=[0,25,0,50,25,50,50+(S.min-200)];
+    $('#chart').innerHTML=d.map((v,i)=>`<div class="${i==6?'now':''}">${v}<i style="height:${Math.max(2,v*1.4)}px"></i></div>`).join('')}
+};
+
+function go(id){
+  $$('.screen').forEach(s=>s.hidden=s.id!==id);
+  const sc=$('#'+id),tab=sc.dataset.tab;
+  $('#nav').hidden=!tab;
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  sc.scrollTop=0;
+  if(hooks[id])hooks[id]();
+}
+
+function draw(){$('#'+S.k+'t').textContent=fmt(S.left);$('#'+S.k+'r').textContent='remaining of '+fmt(S.total)}
+function run(k,secs){
+  clearInterval(S.tm);S.k=k;S.left=S.total=secs;S.paused=false;
+  $('#fPause').textContent=$('#bPause').textContent='Pause session';
+  $('#fState').textContent='FOCUS IN PROGRESS';$('#bState').textContent='BREAK IN PROGRESS';
+  draw();
+  S.tm=setInterval(()=>{if(S.paused)return;S.left--;draw();
+    if(S.left<=0){k==='f'?finish():(clearInterval(S.tm),go('home'))}},1000);
+}
+function toggle(btn,stateEl,live,paused){
+  S.paused=!S.paused;
+  btn.textContent=S.paused?'Resume session':'Pause session';
+  $(stateEl).textContent=S.paused?live.replace('IN PROGRESS','PAUSED'):live;
+}
+function finish(){
+  clearInterval(S.tm);
+  const m=Math.max(1,Math.round((S.total-S.left)/60));
+  S.studied+=m;S.sess++;S.min+=m;S.ps++;
+  $('#cM').textContent=m+(m===1?' minute':' minutes')+' well spent';
+  $('#cS').textContent=$('#pSubj').value+' · Cell division';
+  $('#cG').textContent='Goal: '+$('#pGoal').value;
+  $('#cP').textContent=S.studied+' / 90 min studied';
+  $('#cN').textContent=S.sess+' sessions completed · '+Math.max(0,90-S.studied)+' min to your goal';
+  go('done');
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go]');if(t)go(t.dataset.go);
+  const c=e.target.closest('.chk');
+  if(c){const s=c.querySelector('.st');s.textContent=s.textContent==='Done'?'To do':'Done'}
+});
+$('#durs').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  $$('#durs .chip').forEach(x=>x.classList.toggle('on',x===b));
+  S.dur=+b.dataset.m;hooks.plan();
+});
+$('#rate').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  $$('#rate .chip').forEach(x=>x.classList.toggle('on',x===b));
+});
+$('#pSubj').addEventListener('input',hooks.plan);
+$('#start').onclick=()=>{
+  $('#fMeta').textContent=($('#pSubj').value||'Subject')+' · Cell division';
+  $('#fGoal').textContent=$('#pGoal').value||'Stay focused';
+  run('f',S.dur*60);go('focus');
+};
+$('#fPause').onclick=e=>toggle(e.target,'#fState','FOCUS IN PROGRESS');
+$('#bPause').onclick=e=>toggle(e.target,'#bState','BREAK IN PROGRESS');
+$('#fEnd').onclick=finish;
+$('#brk').onclick=()=>{run('b',300);go('break')};
+$('#bHome').onclick=()=>{clearInterval(S.tm);go('home')};
+$('#q').addEventListener('input',e=>{
+  const v=e.target.value.toLowerCase().trim();let n=0;
+  $$('.subj').forEach(s=>{const ok=s.textContent.toLowerCase().includes(v);s.hidden=!ok;n+=ok});
+  $('#cnt').textContent=n+' active subject'+(n===1?'':'s');
+});
+go('welcome');
+</script>
+</body>
+</html>
